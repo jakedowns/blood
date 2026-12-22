@@ -10,6 +10,7 @@ Syntax grammars and editor extensions for Blood.
 | `editors/textmate/` | TextMate grammar (`source.blood` in `blood.tmLanguage.json`), `language-configuration.json`, VS Code extension manifest (`package.json`), `README.md`, and `LICENSE`. |
 | `editors/zed/` | Zed extension (`extension.toml`) and language configuration (`languages/blood/`). The `*.scm` query files are plain byte-identical copies of `editors/tree-sitter/queries/`. |
 | `editors/nvim/` | Neovim filetype detection (`ftdetect/blood.lua`) and `nvim-treesitter` setup instructions (`README.md`). |
+| `editors/sublime/` | Sublime Text grammar (`blood.tmLanguage`, legacy XML-plist TextMate format converted from `editors/textmate/blood.tmLanguage.json`) and installation instructions (`README.md`). |
 
 ## Tree-sitter
 
@@ -64,3 +65,9 @@ To test locally in Zed:
 ## Neovim
 
 See [editors/nvim/README.md](./nvim/README.md) for filetype detection (`ftdetect/blood.lua`) and `nvim-treesitter` registration.
+
+## Sublime Text
+
+`editors/sublime/blood.tmLanguage` is the TextMate grammar serialized as the legacy XML-plist `.tmLanguage` format that Sublime Text loads (Sublime Text cannot load `.tmLanguage.json`). It is converted from `editors/textmate/blood.tmLanguage.json` with `fileTypes: ["blood"]` added so `.blood` files select the Blood syntax automatically.
+
+Copy `editors/sublime/blood.tmLanguage` into Sublime Text's `Packages/User/` directory (Command Palette → **Preferences: Browse Packages** → `User/`), then reopen any `.blood` file or choose **View → Syntax → Blood**. See [editors/sublime/README.md](./sublime/README.md) for details and the macOS path.
